@@ -887,63 +887,6 @@ section {
 .string { color: #10b981; }
 .comment { color: var(--text-muted); font-style: italic; }
 
-/* ===== CERTIFICATES SECTION ===== */
-#certificates {
-  background: var(--bg-secondary);
-}
-
-.certificates-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 2rem;
-  margin-top: 3rem;
-}
-
-.certificate-card {
-  background: var(--bg-primary);
-  border: 1px solid var(--border-color);
-  border-radius: 16px;
-  padding: 2rem;
-  transition: all 0.3s ease;
-  text-align: center;
-}
-
-.certificate-card:hover {
-  transform: translateY(-8px) scale(1.02);
-  box-shadow: var(--shadow-xl);
-  border-color: var(--accent-primary);
-}
-
-.certificate-card h3 {
-  color: var(--text-primary);
-  margin-bottom: 1rem;
-  font-size: 1.5rem;
-}
-
-.certificate-card p {
-  color: var(--text-secondary);
-  margin-bottom: 1.5rem;
-  line-height: 1.6;
-}
-
-.certificate-button {
-  background: var(--gradient-accent);
-  color: white;
-  border: none;
-  padding: 0.75rem 1.5rem;
-  border-radius: 8px;
-  cursor: pointer;
-  font-weight: 600;
-  transition: all 0.3s ease;
-  text-decoration: none;
-  display: inline-block;
-}
-
-.certificate-button:hover {
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-lg);
-}
-
 /* ===== YOUTUBE PROMOTION SECTION ===== */
 #youtube-promotion {
   padding: 80px 0;
@@ -1227,10 +1170,6 @@ footer {
     grid-template-columns: 1fr;
   }
   
-  .certificates-grid {
-    grid-template-columns: 1fr;
-  }
-  
   .social-links {
     flex-direction: column;
     align-items: center;
@@ -1291,8 +1230,7 @@ footer {
     color: black;
   }
   
-  .project-card,
-  .certificate-card {
+  .project-card {
     break-inside: avoid;
     box-shadow: none;
     border: 1px solid #ccc;
