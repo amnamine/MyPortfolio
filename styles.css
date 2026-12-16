@@ -145,41 +145,6 @@ body {
   margin-right: 1rem;
 }
 
-@media (max-width: 768px) {
-  .nav-toggle {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-  }
-
-  #navbar .container {
-    flex-wrap: wrap;
-    gap: 0.5rem;
-  }
-
-  #navbar ul {
-    position: static;
-    background: var(--bg-primary);
-    border: 1px solid var(--border-color);
-    border-radius: 12px;
-    padding: 0.75rem 1rem;
-    flex-direction: column;
-    gap: 0.5rem;
-    display: none;
-    width: 100%;
-    box-shadow: var(--shadow-lg);
-  }
-
-  #navbar ul li {
-    width: 100%;
-    text-align: center;
-  }
-
-  #navbar ul.show {
-    display: flex;
-  }
-}
-
 .logo a {
   font-size: 1.5rem;
   font-weight: 700;
@@ -342,6 +307,11 @@ body {
 section {
   padding: 5rem 0;
   position: relative;
+  scroll-margin-top: 84px;
+}
+
+footer#footer {
+  scroll-margin-top: 84px;
 }
 
 .section-header {
@@ -484,7 +454,7 @@ section {
 
 .skills-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 120px), 1fr));
   gap: 1rem;
 }
 
@@ -543,7 +513,7 @@ section {
 
 .projects-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
   gap: 2rem;
 }
 
@@ -664,7 +634,7 @@ section {
 
 .projects-grid.enhanced {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
   gap: 1.5rem;
   margin-top: 2rem;
   align-items: stretch;
@@ -841,11 +811,12 @@ section {
   font-size: 0.9rem;
   line-height: 1.6;
   background: var(--bg-primary);
+  overflow-x: auto;
 }
 
 .code-line {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   margin-bottom: 0.5rem;
   animation: fadeInUp 0.6s ease-out;
   animation-fill-mode: both;
@@ -879,6 +850,8 @@ section {
 
 .code-text {
   color: var(--text-primary);
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .keyword { color: var(--accent-tertiary); }
@@ -1003,7 +976,7 @@ footer {
 
 .footer-content {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
   gap: 2rem;
   margin-bottom: 3rem;
 }
@@ -1122,15 +1095,61 @@ footer {
   .container {
     padding: 0 1rem;
   }
-  
+
+  #main {
+    padding-top: 72px;
+  }
+
+  #home {
+    min-height: calc(100vh - 72px);
+  }
+
+  section {
+    padding: 3.5rem 0;
+  }
+
+  .nav-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 0;
+    padding: 0.25rem 0.5rem;
+  }
+
   #navbar .container {
-    padding: 1rem;
+    padding: 0.75rem 1rem;
+    flex-wrap: wrap;
+    gap: 0.5rem;
   }
-  
+
   #navbar ul {
-    gap: 1rem;
+    position: static;
+    background: var(--bg-primary);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 0.75rem 1rem;
+    margin-top: 0.5rem;
+    flex-direction: column;
+    gap: 0.5rem;
+    display: none;
+    width: 100%;
+    box-shadow: var(--shadow-lg);
   }
-  
+
+  #navbar ul.show {
+    display: flex;
+  }
+
+  #navbar ul li {
+    width: 100%;
+    text-align: center;
+  }
+
+  #navbar ul li a {
+    display: block;
+    width: 100%;
+  }
+
   .hero h2 {
     font-size: 2.5rem;
   }
@@ -1138,9 +1157,13 @@ footer {
   .hero h3 {
     font-size: 1.2rem;
   }
+
+  .skills-section {
+    padding: 1.5rem;
+  }
   
   .projects-grid.enhanced {
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
     gap: 1rem;
   }
   
@@ -1160,14 +1183,28 @@ footer {
   .expertise-areas {
     grid-template-columns: 1fr;
   }
+
+  .youtube-sticker {
+    padding: 1.5rem;
+  }
+
+  .sticker-content h3 {
+    font-size: 1.5rem;
+  }
   
   .social-links {
-    flex-direction: column;
-    align-items: center;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: 0.75rem;
   }
 }
 
 @media (max-width: 480px) {
+  .logo a {
+    font-size: 1.25rem;
+  }
+
   .hero h2 {
     font-size: 2rem;
   }
